@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: cybersource-demo
+
+cybersource:
+  access-key: 71f9ce5af53e335ba52827fdbe019f17
+  profile-id: F36F6733-A087-4564-9D23-626C59434343
+  secret-key: 924ff4967bcb402ea6f12372349ea96a039aaad4f08f47109098c65a58aa6cee7553520d002e444499b8c317f91f0b7ab4febe887f7047869077966c008fe7e108f645e29306426898634037012ea541ff362faa11554748a40c73155f185d339c9edfca4438491d8d7777d926662e8ef2ac13c7d89e4ef3aa33aea17a659739
+  endpoint: https://testsecureacceptance.cybersource.com/pay
+  response-url: https://derrickapi.cityline.com.hk/cybersource/pay/notify
