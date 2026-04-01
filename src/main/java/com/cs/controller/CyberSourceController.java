@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 @RestController
 @RequestMapping("/cybersource")
@@ -21,22 +23,34 @@ public class CyberSourceController {
     public ResponseEntity<?> authorizePayment() {
         try {
             ReplyMessage reply = cyberSourceClient.createPayTransaction();
-            return ResponseEntity.ok(reply.getDecision());
+            Map<String, String> response = new HashMap<>();
+            response.put("decision", reply.getDecision());
+            response.put("requestId", reply.getRequestID());
+            response.put("refNo", reply.getMerchantReferenceCode());
+            return ResponseEntity.ok(response);
         } catch (Exception e) {
             return ResponseEntity.status(500).body("Error: " + e.getMessage());
         }
     }
 
     @PostMapping("refund")
-    public String doRefund(@RequestParam String refNo, @RequestParam String requestId) throws IOException {
-        cyberSourceClient.doRefund(refNo, requestId);
-        return "ok";
+    public ResponseEntity<?> doRefund(@RequestParam String refNo, @RequestParam String requestId) throws IOException {
+        ReplyMessage reply = cyberSourceClient.doRefund(refNo, requestId);
+        Map<String, String> response = new HashMap<>();
+        response.put("decision", reply.getDecision());
+        response.put("requestId", reply.getRequestID());
+        response.put("refNo", reply.getMerchantReferenceCode());
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping("void")
-    public String doVoid(@RequestParam String refNo, @RequestParam String requestId) throws IOException {
-        cyberSourceClient.doVoid(refNo, requestId);
-        return "ok";
+    public ResponseEntity<?> doVoid(@RequestParam String refNo, @RequestParam String requestId) throws IOException {
+        ReplyMessage reply = cyberSourceClient.doVoid(refNo, requestId);
+        Map<String, String> response = new HashMap<>();
+        response.put("decision", reply.getDecision());
+        response.put("requestId", reply.getRequestID());
+        response.put("refNo", reply.getMerchantReferenceCode());
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping("pay/notify")
